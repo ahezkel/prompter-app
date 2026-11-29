@@ -103,9 +103,15 @@
 
     <!-- 2. Minimal Corner Header (keeps center-top clear so text hugs the camera lens) -->
     <div class="relative z-20 flex items-center justify-between px-3 pt-2 pb-1 bg-gradient-to-b from-black/70 to-transparent">
-      <div class="flex items-center gap-1.5 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
+      <div class="flex items-center gap-2 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
         <span id="recDot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
         <span id="timerText" class="text-[11px] font-mono font-semibold tracking-wider text-zinc-200">00:00</span>
+        <span id="estReadTime" class="text-[10px] font-mono text-cyan-300/90 border-r border-white/15 pr-1.5" title="זמן קריאה משוער">~0:20</span>
+        <div class="flex items-end gap-0.5 h-3" title="מד עוצמת מיקרופון">
+          <span id="micBar1" class="w-0.5 h-1 bg-zinc-500 rounded-full transition-all duration-75"></span>
+          <span id="micBar2" class="w-0.5 h-1.5 bg-zinc-500 rounded-full transition-all duration-75"></span>
+          <span id="micBar3" class="w-0.5 h-2.5 bg-zinc-500 rounded-full transition-all duration-75"></span>
+        </div>
       </div>
 
       <button id="studioMenuBtn" type="button" class="flex items-center gap-1.5 text-[11px] font-bold text-white bg-black/60 hover:bg-zinc-800 backdrop-blur-md px-3 py-1 rounded-full border border-white/15 transition active:scale-95" title="תסריטים, כתוביות, טייקים והגדרות מצלמה">
@@ -114,7 +120,7 @@
     </div>
 
     <!-- 3. Teleprompter Overlay + Vertical Right Progress Slider -->
-    <div id="prompterWrapper" class="relative z-20 mx-3 mt-1 flex items-stretch gap-2" style="height: 280px;">
+    <div id="prompterWrapper" class="relative z-20 mx-3 mt-1 flex items-stretch gap-2" style="height: 328px;">
       <!-- Vertical Progress Slider (Right side in RTL) -->
       <div class="w-8 bg-black/55 backdrop-blur-md rounded-2xl border border-white/15 py-2 flex flex-col items-center justify-between gap-1.5 shrink-0">
         <span id="progressPercentLabel" class="text-[9px] font-mono font-bold text-indigo-300">0%</span>
@@ -122,7 +128,7 @@
       </div>
 
       <!-- Teleprompter Text Box (tap to pause/resume during recording) -->
-      <div id="prompterBox" class="relative flex-1 h-full rounded-2xl bg-black/40 backdrop-blur-sm border border-white/15 overflow-hidden prompter-mask cursor-pointer select-none" title="הקש להשהיה או המשך בזמן הקלטה">
+      <div id="prompterBox" class="relative flex-1 h-full rounded-2xl bg-black/40 backdrop-blur-sm border border-white/15 overflow-hidden prompter-mask cursor-grab active:cursor-grabbing select-none touch-none" title="הקש להשהיה או המשך בזמן הקלטה">
         <!-- Active-Line Focus Band -->
         <div id="focusBand" class="absolute top-10 left-0 right-0 h-11 bg-indigo-500/15 border-y border-indigo-400/45 pointer-events-none"></div>
         <!-- Tap Pause Badge -->
@@ -234,9 +240,9 @@
         <div class="flex flex-col gap-1">
           <div class="flex items-center justify-between text-[10px] text-zinc-300">
             <span>גובה חלונית</span>
-            <span id="heightValueLabel" class="font-mono text-indigo-300">280</span>
+            <span id="heightValueLabel" class="font-mono text-indigo-300">328</span>
           </div>
-          <input id="heightSlider" type="range" min="140" max="360" value="280" class="w-full accent-indigo-400 h-1 bg-zinc-700 rounded-lg cursor-pointer" aria-label="גובה חלונית הפרומפטר" />
+          <input id="heightSlider" type="range" min="140" max="400" value="328" class="w-full accent-indigo-400 h-1 bg-zinc-700 rounded-lg cursor-pointer" aria-label="גובה חלונית הפרומפטר" />
         </div>
         <div class="flex flex-col gap-1">
           <div class="flex items-center justify-between text-[10px] text-zinc-300">
@@ -273,10 +279,10 @@
           הגדרות
         </button>
         <button id="toggleGridBtn" type="button" class="px-3 py-1.5 rounded-full bg-zinc-900/85 hover:bg-zinc-800 border border-white/15 text-[11px] font-semibold text-zinc-200 backdrop-blur-md transition active:scale-95">
-          רשת מיקום
+          רשת
         </button>
         <button id="toggleLightBtn" type="button" class="px-3 py-1.5 rounded-full bg-zinc-900/85 hover:bg-zinc-800 border border-white/15 text-[11px] font-semibold text-zinc-200 backdrop-blur-md transition active:scale-95">
-          תאורת מסך
+          תאורה
         </button>
       </div>
 
@@ -296,39 +302,40 @@
           <div id="recordIcon" class="w-14 h-14 rounded-full bg-red-600 transition-all duration-200"></div>
         </button>
 
-        <button id="pauseScrollBtn" type="button" class="w-14 h-11 rounded-2xl bg-zinc-800/80 hover:bg-zinc-700 border border-white/15 flex items-center justify-center text-xs font-semibold text-zinc-200 transition active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed" disabled>השהה</button>
+        <button id="pauseScrollBtn" type="button" class="w-14 h-11 rounded-2xl bg-zinc-800/80 hover:bg-zinc-700 border border-white/15 flex items-center justify-center text-xs font-semibold text-indigo-200 transition active:scale-95" title="תרגול קריאה ללא צילום / השהיה בהקלטה">תרגול</button>
       </div>
 
       <p id="statusHint" class="text-[11px] text-zinc-300">לחץ על הכפתור האדום לספירה לאחור והתחלת צילום</p>
     </div>
 
-    <!-- 5. Rich Script Editor & Script Library Modal -->
-    <div id="scriptModal" class="hidden absolute inset-0 z-30 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-      <div class="w-full max-h-[88vh] bg-zinc-900 border border-zinc-700 rounded-2xl p-4 flex flex-col gap-3 shadow-2xl overflow-y-auto">
+    <!-- 5. Rich Script Editor & Script Library Modal (keyboard-safe layout) -->
+    <div id="scriptModal" class="hidden absolute inset-0 z-30 bg-black/90 backdrop-blur-md flex items-start justify-center p-2.5 overflow-y-auto">
+      <div class="w-full bg-zinc-900 border border-zinc-700 rounded-2xl p-3 flex flex-col gap-2 shadow-2xl my-auto">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold text-white">ספריית תסריטים ועריכת טקסט</h2>
+          <h2 class="text-sm font-bold text-white">עריכת טקסט ותסריטים</h2>
           <button id="closeModalBtn" type="button" class="text-xs text-zinc-400 hover:text-white px-2 py-1">סגור</button>
         </div>
 
-        <!-- Saved Scripts Selector -->
-        <div class="flex flex-col gap-1.5 bg-zinc-950/70 border border-zinc-800 rounded-xl p-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-semibold text-indigo-300">תסריטים שמורים:</span>
-            <button id="saveAsNewBtn" type="button" class="text-[11px] font-bold text-emerald-300 hover:text-emerald-200">+ שמור כחדש בספרייה</button>
+        <!-- Compact Saved Scripts Bar -->
+        <div class="flex flex-col gap-1.5 bg-zinc-950/70 border border-zinc-800 rounded-xl p-2 shrink-0">
+          <div class="flex items-center justify-between gap-2">
+            <input id="scriptTitleInput" type="text" dir="rtl" class="flex-1 bg-zinc-900 border border-zinc-700 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:border-indigo-500" placeholder="שם התסריט" />
+            <button id="saveAsNewBtn" type="button" class="text-[11px] font-bold text-emerald-300 hover:text-emerald-200 shrink-0">+ שמור כחדש</button>
           </div>
-          <input id="scriptTitleInput" type="text" dir="rtl" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-indigo-500" placeholder="שם התסריט (למשל: פתיח לרילס)" />
-          <div id="scriptLibraryList" class="flex flex-wrap gap-1.5 mt-1"></div>
+          <div id="scriptLibraryList" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
         </div>
 
-        <div class="flex items-center gap-2 bg-zinc-950/80 border border-zinc-800 rounded-xl p-1.5">
-          <button id="formatBoldBtn" type="button" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-extrabold text-white transition">B מודגש</button>
-          <button id="formatHighlightBtn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/30 text-xs font-bold text-amber-300 transition">הדגשת מילה</button>
-          <span class="text-[10px] text-zinc-400 mr-auto">סמן מילה ולחץ לעיצוב</span>
+        <!-- 1-Row Compact Formatting Toolbar -->
+        <div class="flex items-center gap-1.5 bg-zinc-950/80 border border-zinc-800 rounded-xl p-1.5 shrink-0 overflow-x-auto">
+          <button id="formatBoldBtn" type="button" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] font-extrabold text-white shrink-0 transition">B מודגש</button>
+          <button id="formatHighlightBtn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/30 text-[11px] font-bold text-amber-300 shrink-0 transition">הדגשה</button>
+          <button id="formatCueBtn" type="button" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/30 text-[11px] font-bold text-cyan-200 shrink-0 transition">[הערה]</button>
         </div>
 
-        <textarea id="scriptInput" rows="6" dir="rtl" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl p-3 text-sm text-white leading-relaxed focus:outline-none focus:border-indigo-500 resize-none" placeholder="הדבק או כתוב כאן את הטקסט שלך..."></textarea>
+        <!-- Spacious Multi-Line Textarea (never collapses to 1 line when mobile keyboard opens) -->
+        <textarea id="scriptInput" rows="7" dir="rtl" class="w-full min-h-[165px] shrink-0 bg-zinc-950 border border-zinc-700 rounded-xl p-3 text-sm text-white leading-relaxed focus:outline-none focus:border-indigo-500 resize-y" placeholder="הדבק או כתוב כאן את הטקסט שלך..."></textarea>
 
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center justify-between gap-2 shrink-0">
           <button id="clearScriptBtn" type="button" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-300 transition">נקה הכל</button>
           <div class="flex items-center gap-2">
             <button id="cancelScriptBtn" type="button" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 transition">ביטול</button>
@@ -605,6 +612,12 @@
         </div>
       </div>
 
+      <!-- DualShot Export Option (9:16 + 16:9 from one take) -->
+      <label class="w-full flex items-center justify-between bg-zinc-900/90 border border-zinc-800 rounded-xl px-3 py-1.5 cursor-pointer">
+        <span class="text-[11px] font-semibold text-zinc-300">ייצוא כפול DualShot (אנכי 9:16 + רוחבי 16:9)</span>
+        <input id="dualShotToggle" type="checkbox" class="w-4 h-4 accent-emerald-500" />
+      </label>
+
       <!-- Post-Recording Export & Unified Save Button -->
       <div class="w-full flex items-center justify-between gap-2">
         <button id="exportWithCaptionsBtn" type="button" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-extrabold transition active:scale-95">
@@ -782,6 +795,12 @@
     const exportWithCaptionsBtn = document.getElementById('exportWithCaptionsBtn');
     const exportStatusText = document.getElementById('exportStatusText');
     const saveExportedVideoBtn = document.getElementById('saveExportedVideoBtn');
+    const estReadTime = document.getElementById('estReadTime');
+    const micBar1 = document.getElementById('micBar1');
+    const micBar2 = document.getElementById('micBar2');
+    const micBar3 = document.getElementById('micBar3');
+    const formatCueBtn = document.getElementById('formatCueBtn');
+    const dualShotToggle = document.getElementById('dualShotToggle');
     let lastExportedBlob = null;
     const trimEndBadge = document.getElementById('trimEndBadge');
     const setTrimEndBtn = document.getElementById('setTrimEndBtn');
@@ -812,7 +831,7 @@
     let scrollSpeed = 28;
     let fontSize = 28;
     let bgOpacity = 42;
-    let prompterHeight = 280;
+    let prompterHeight = 328;
     let prompterMargin = 16;
     let prompterLineHeight = 1.6;
     let focusBandEnabled = true;
@@ -856,6 +875,16 @@
     let previewLastCueId = null;
     let previewHideTimeout = null;
     let trimEndSec = null;
+    let isRehearsing = false;
+    let captionBottomPct = 20;
+    let isDraggingCaption = false;
+    let dragStartY = 0;
+    let dragMoved = false;
+    let micMeterLoopId = null;
+    let isDraggingPrompter = false;
+    let prompterDragStartY = 0;
+    let prompterDragStartScrollY = 0;
+    let prompterDidDrag = false;
     let editingCueId = null;
     let returnToVideoPreview = false;
     let captionCues = [...DEFAULT_CUES];
@@ -868,11 +897,22 @@
         .replace(/"/g, '&quot;');
     }
 
+    function updateEstimatedReadTime(text) {
+      const words = text.replace(/\[.*?\]/g, '').trim().split(/\s+/).filter(Boolean).length;
+      const wpm = Math.max(90, Math.min(200, Math.round(scrollSpeed * 4.5)));
+      const estSec = Math.max(3, Math.round((words / wpm) * 60));
+      const m = Math.floor(estSec / 60);
+      const sec = String(estSec % 60).padStart(2, '0');
+      estReadTime.textContent = `~${m}:${sec}`;
+    }
+
     function renderRichScript(text) {
       let safe = escapeHtml(text);
       safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong class="font-extrabold underline decoration-white/40">$1</strong>');
       safe = safe.replace(/==(.+?)==/g, '<span class="bg-amber-400/25 text-amber-200 px-1.5 py-0.5 rounded-md border border-amber-300/30">$1</span>');
+      safe = safe.replace(/\[(.+?)\]/g, '<span class="inline-block text-xs font-bold text-cyan-200 bg-cyan-950/70 border border-cyan-400/40 px-2 py-0.5 rounded-full mx-1">[$1]</span>');
       scriptContent.innerHTML = safe;
+      updateEstimatedReadTime(text);
     }
 
     function applyAspectRatio(ratio) {
@@ -1016,6 +1056,7 @@
         analyserNode.fftSize = 512;
         source.connect(analyserNode);
         timeData = new Uint8Array(analyserNode.fftSize);
+        startMicMeterLoop();
       } catch (e) {}
     }
 
@@ -1059,6 +1100,27 @@
         try { recognition.stop(); } catch (e) {}
         recognition = null;
       }
+    }
+
+    function startMicMeterLoop() {
+      cancelAnimationFrame(micMeterLoopId);
+      const tick = () => {
+        if (analyserNode && timeData && mediaStream && mediaStream.getAudioTracks().length) {
+          analyserNode.getByteTimeDomainData(timeData);
+          let sumSq = 0;
+          for (let i = 0; i < timeData.length; i++) {
+            const diff = timeData[i] - 128;
+            sumSq += diff * diff;
+          }
+          const rms = Math.sqrt(sumSq / timeData.length);
+          const activeColor = rms >= 1.2 ? 'bg-emerald-400' : 'bg-zinc-400';
+          micBar1.className = `w-0.5 rounded-full transition-all duration-75 ${rms > 0.8 ? 'h-2 ' + activeColor : 'h-1 bg-zinc-600'}`;
+          micBar2.className = `w-0.5 rounded-full transition-all duration-75 ${rms > 2.2 ? 'h-3 ' + activeColor : 'h-1.5 bg-zinc-600'}`;
+          micBar3.className = `w-0.5 rounded-full transition-all duration-75 ${rms > 5.0 ? 'h-3.5 ' + activeColor : 'h-1 bg-zinc-600'}`;
+        }
+        micMeterLoopId = requestAnimationFrame(tick);
+      };
+      micMeterLoopId = requestAnimationFrame(tick);
     }
 
     function detectVoiceActivity(now) {
@@ -1316,7 +1378,7 @@
           bgOpacity = Number(storedOpacity);
         }
         const storedH = Number(localStorage.getItem('prompter_height'));
-        if (storedH >= 140 && storedH <= 360) prompterHeight = storedH;
+        if (storedH >= 140 && storedH <= 400) prompterHeight = storedH;
         const storedM = Number(localStorage.getItem('prompter_margin'));
         if (storedM >= 12 && storedM <= 56) prompterMargin = storedM;
         const storedLH = Number(localStorage.getItem('prompter_line_height'));
@@ -1699,7 +1761,7 @@
       }
       const hasSub = cue.sub && cue.sub.trim().length > 0;
       const style = cue.style || 'broadcast';
-      const safeBottom = Math.round(h * 0.20);
+      const safeBottom = Math.round(h * (captionBottomPct / 100));
       const safeRight = Math.round(w * 0.15);
       const safeLeft = Math.round(w * 0.06);
       const boxW = w - safeRight - safeLeft;
@@ -1909,7 +1971,7 @@
         }
         const hasSub = cue.sub && cue.sub.trim().length > 0;
         const style = cue.style || 'broadcast';
-        const safeBottom = Math.round(h * 0.20);
+        const safeBottom = Math.round(h * (captionBottomPct / 100));
         const safeRight = Math.round(w * 0.15);
         const safeLeft = Math.round(w * 0.06);
         const boxW = w - safeRight - safeLeft;
@@ -2124,7 +2186,7 @@
     }
 
     function scrollStep(timestamp) {
-      if (!isRecording || isScrollPaused) return;
+      if ((!isRecording && !isRehearsing) || isScrollPaused) return;
 
       let shouldAdvance = true;
       if (voiceScrollEnabled) {
@@ -2254,6 +2316,7 @@
       recordIcon.classList.add('w-7', 'h-7', 'rounded-md');
       recDot.classList.remove('bg-zinc-500');
       recDot.classList.add('bg-red-500', 'animate-pulse');
+      isRehearsing = false;
       pauseScrollBtn.disabled = false;
       pauseScrollBtn.textContent = 'השהה';
       statusHint.textContent = voiceScrollEnabled
@@ -2297,8 +2360,9 @@
       recDot.classList.add('bg-zinc-500');
       switchCamBtn.disabled = false;
       aspectBtn.disabled = false;
-      pauseScrollBtn.disabled = true;
-      pauseScrollBtn.textContent = 'השהה';
+      isRehearsing = false;
+      pauseScrollBtn.disabled = false;
+      pauseScrollBtn.textContent = 'תרגול';
       statusHint.textContent = 'לחץ על הכפתור האדום לספירה לאחור והתחלת צילום';
       updateVoiceModeUI();
       renderScreenCaption(0);
@@ -2499,7 +2563,22 @@
     });
 
     function toggleScrollPause() {
-      if (!isRecording) return;
+      if (!isRecording) {
+        isRehearsing = !isRehearsing;
+        isScrollPaused = false;
+        if (isRehearsing) {
+          pauseScrollBtn.textContent = 'עצור';
+          statusHint.textContent = 'מצב תרגול (ללא הקלטת וידאו)';
+          lastFrameTime = null;
+          cancelAnimationFrame(scrollAnimId);
+          scrollAnimId = requestAnimationFrame(scrollStep);
+        } else {
+          cancelAnimationFrame(scrollAnimId);
+          pauseScrollBtn.textContent = 'תרגול';
+          statusHint.textContent = 'לחץ על הכפתור האדום לספירה לאחור והתחלת צילום';
+        }
+        return;
+      }
       isScrollPaused = !isScrollPaused;
       tapPauseBadge.classList.toggle('hidden', !isScrollPaused);
       if (isScrollPaused) {
@@ -2517,7 +2596,40 @@
     }
 
     pauseScrollBtn.addEventListener('click', toggleScrollPause);
-    prompterBox.addEventListener('click', toggleScrollPause);
+    prompterBox.addEventListener('pointerdown', (e) => {
+      isDraggingPrompter = true;
+      prompterDidDrag = false;
+      prompterDragStartY = e.clientY;
+      prompterDragStartScrollY = scrollY;
+      prompterBox.setPointerCapture(e.pointerId);
+    });
+
+    prompterBox.addEventListener('pointermove', (e) => {
+      if (!isDraggingPrompter) return;
+      const dy = prompterDragStartY - e.clientY;
+      if (Math.abs(dy) > 5) prompterDidDrag = true;
+      if (!prompterDidDrag) return;
+      scrollY = Math.min(getMaxScrollY(), Math.max(0, prompterDragStartScrollY + dy));
+      lastFrameTime = null;
+      prompterTrack.style.transform = `translateY(-${scrollY}px)`;
+      syncProgressUI();
+    });
+
+    prompterBox.addEventListener('pointerup', () => {
+      isDraggingPrompter = false;
+    });
+
+    prompterBox.addEventListener('pointercancel', () => {
+      isDraggingPrompter = false;
+    });
+
+    prompterBox.addEventListener('click', () => {
+      if (prompterDidDrag) {
+        prompterDidDrag = false;
+        return;
+      }
+      toggleScrollPause();
+    });
 
     switchCamBtn.addEventListener('click', () => {
       if (isRecording || isCountingDown) return;
@@ -2583,6 +2695,7 @@
       scrollSpeed = Number(e.target.value);
       speedValueLabel.textContent = scrollSpeed;
       saveSetting('prompter_speed', scrollSpeed);
+      updateEstimatedReadTime(rawScript);
     });
 
     opacitySlider.addEventListener('input', (e) => {
@@ -2684,6 +2797,7 @@
 
     formatBoldBtn.addEventListener('click', () => wrapSelection('**'));
     formatHighlightBtn.addEventListener('click', () => wrapSelection('=='));
+    formatCueBtn.addEventListener('click', () => { const s0 = scriptInput.selectionStart; const v = scriptInput.value; scriptInput.value = v.slice(0, s0) + ' [עצור / הדגש] ' + v.slice(s0); scriptInput.focus(); });
     closeModalBtn.addEventListener('click', closeScriptModal);
     cancelScriptBtn.addEventListener('click', closeScriptModal);
     clearScriptBtn.addEventListener('click', () => {
@@ -2907,10 +3021,22 @@
       exportStatusText.textContent = 'מייצא סרטון עם הכתוביות... נא להמתין';
 
       try {
+        const vw0 = recordedVideoPlayer.videoWidth || 720;
+        const vh0 = recordedVideoPlayer.videoHeight || 1280;
         const expCanvas = document.createElement('canvas');
-        expCanvas.width = recordedVideoPlayer.videoWidth || 720;
-        expCanvas.height = recordedVideoPlayer.videoHeight || 1280;
+        expCanvas.width = vw0;
+        expCanvas.height = vh0;
         const ectx = expCanvas.getContext('2d');
+
+        // Optional DualShot secondary 16:9 horizontal canvas
+        const isDual = dualShotToggle && dualShotToggle.checked;
+        let expCanvas2 = null, ectx2 = null, expRecorder2 = null, chunks2 = [];
+        if (isDual) {
+          expCanvas2 = document.createElement('canvas');
+          expCanvas2.width = 1280;
+          expCanvas2.height = 720;
+          ectx2 = expCanvas2.getContext('2d');
+        }
 
         recordedVideoPlayer.pause();
         recordedVideoPlayer.currentTime = 0;
@@ -2964,6 +3090,7 @@
           cancelAnimationFrame(drawHandle);
           recordedVideoPlayer.pause();
           if (expRecorder.state !== 'inactive') expRecorder.stop();
+          if (expRecorder2 && expRecorder2.state !== 'inactive') expRecorder2.stop();
           recordedVideoPlayer.onended = null;
         };
 
@@ -2975,6 +3102,14 @@
           }
           ectx.drawImage(recordedVideoPlayer, 0, 0, expCanvas.width, expCanvas.height);
           drawCaptionOnCanvas(ectx, expCanvas.width, expCanvas.height, recordedVideoPlayer.currentTime, recordedVideoPlayer, false);
+          if (isDual && ectx2) {
+            const tr = 1280 / 720, sr = vw0 / vh0;
+            let sx2 = 0, sy2 = 0, sw2 = vw0, sh2 = vh0;
+            if (sr > tr) { sw2 = vh0 * tr; sx2 = (vw0 - sw2) / 2; }
+            else { sh2 = vw0 / tr; sy2 = (vh0 - sh2) / 2; }
+            ectx2.drawImage(recordedVideoPlayer, sx2, sy2, sw2, sh2, 0, 0, 1280, 720);
+            drawCaptionOnCanvas(ectx2, 1280, 720, recordedVideoPlayer.currentTime, recordedVideoPlayer, false);
+          }
           const pct = targetEnd > 0 && targetEnd < 9999
             ? Math.min(100, Math.round((recordedVideoPlayer.currentTime / targetEnd) * 100))
             : 0;
@@ -2984,6 +3119,30 @@
 
         recordedVideoPlayer.onended = finishExport;
 
+        if (isDual && expCanvas2) {
+          const s2 = expCanvas2.captureStream(30);
+          if (typeof recordedVideoPlayer.captureStream === 'function') {
+            recordedVideoPlayer.captureStream().getAudioTracks().forEach((t) => s2.addTrack(t));
+          }
+          expRecorder2 = new MediaRecorder(s2);
+          expRecorder2.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks2.push(ev.data); };
+          expRecorder2.onstop = () => {
+            const b2 = new Blob(chunks2, { type: 'video/webm' });
+            const u2 = URL.createObjectURL(b2);
+            takeCounter += 1;
+            savedTakes.push({
+              id: Date.now() + 1,
+              number: takeCounter,
+              durationSec: Math.round(targetEnd),
+              timeStr: new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }) + ' (DualShot 16:9)',
+              ratio: '16:9',
+              url: u2,
+              blob: b2
+            });
+            updateTakesBadge();
+          };
+          expRecorder2.start();
+        }
         expRecorder.start();
         await recordedVideoPlayer.play();
         renderLoop();
@@ -3055,7 +3214,32 @@
       videoPreviewModal.classList.add('hidden');
     });
 
+    // Touch & Drag caption vertically inside video preview
+    previewCaptionBox.addEventListener('pointerdown', (e) => {
+      isDraggingCaption = true;
+      dragMoved = false;
+      dragStartY = e.clientY;
+      previewCaptionBox.setPointerCapture(e.pointerId);
+    });
+
+    previewCaptionBox.addEventListener('pointermove', (e) => {
+      if (!isDraggingCaption) return;
+      const dy = dragStartY - e.clientY;
+      if (Math.abs(dy) > 5) dragMoved = true;
+      if (!dragMoved) return;
+      const containerH = recordedVideoPlayer.parentElement.clientHeight || 400;
+      const deltaPct = (dy / containerH) * 100;
+      dragStartY = e.clientY;
+      captionBottomPct = Math.min(72, Math.max(8, captionBottomPct + deltaPct));
+      previewCaptionOverlay.style.bottom = `${captionBottomPct}%`;
+    });
+
+    previewCaptionBox.addEventListener('pointerup', () => {
+      isDraggingCaption = false;
+    });
+
     previewCaptionBox.addEventListener('click', () => {
+      if (dragMoved) { dragMoved = false; return; }
       const cue = getActiveCue(recordedVideoPlayer.currentTime || 0);
       if (!cue) return;
       recordedVideoPlayer.pause();
@@ -3320,6 +3504,9 @@
     // Initialize App
     loadSavedState();
     window.addEventListener('load', initCamera);
+    ['pointerdown', 'touchstart', 'click'].forEach((evt) => {
+      document.addEventListener(evt, ensureAudioUnlocked, { passive: true });
+    });
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
