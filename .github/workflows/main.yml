@@ -60,6 +60,13 @@ jobs:
           print(content)
           PY
 
+      # Fixed debug signing key: every build is signed the same way, so a new APK
+      # installs as an update over the previous one (and keeps the app's data).
+      - name: Use the repository's debug signing key
+        run: |
+          mkdir -p ~/.android
+          cp signing/debug.keystore ~/.android/debug.keystore
+
       - name: Build Debug APK
         run: |
           cd android
