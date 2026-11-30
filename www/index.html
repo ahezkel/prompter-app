@@ -3,12 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>פרומפטר + מצלמה (שלב 7)</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <title>Prompter Studio</title>
+  <!-- Built locally by `npm run build:web` (works offline) -->
+  <link rel="stylesheet" href="vendor/tailwind.css" />
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Heebo:wght@400;600;700;800&display=swap');
+    @font-face { font-family: 'Heebo'; font-style: normal; font-weight: 400; font-display: swap; src: url('vendor/fonts/heebo-hebrew-400-normal.woff2') format('woff2'); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+    @font-face { font-family: 'Heebo'; font-style: normal; font-weight: 400; font-display: swap; src: url('vendor/fonts/heebo-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Heebo'; font-style: normal; font-weight: 600; font-display: swap; src: url('vendor/fonts/heebo-hebrew-600-normal.woff2') format('woff2'); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+    @font-face { font-family: 'Heebo'; font-style: normal; font-weight: 600; font-display: swap; src: url('vendor/fonts/heebo-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Heebo'; font-style: normal; font-weight: 700; font-display: swap; src: url('vendor/fonts/heebo-hebrew-700-normal.woff2') format('woff2'); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+    @font-face { font-family: 'Heebo'; font-style: normal; font-weight: 700; font-display: swap; src: url('vendor/fonts/heebo-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Heebo'; font-style: normal; font-weight: 800; font-display: swap; src: url('vendor/fonts/heebo-hebrew-800-normal.woff2') format('woff2'); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+    @font-face { font-family: 'Heebo'; font-style: normal; font-weight: 800; font-display: swap; src: url('vendor/fonts/heebo-latin-800-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
     body {
-      font-family: 'Heebo', 'Inter', sans-serif;
+      font-family: 'Heebo', sans-serif;
       background-color: #09090b;
       color: #ffffff;
       margin: 0;
@@ -172,7 +180,7 @@
     </div>
 
     <!-- Countdown Overlay -->
-    <div id="countdownOverlay" class="hidden absolute inset-0 z-25 flex flex-col items-center justify-center bg-black/45 backdrop-blur-[2px] pointer-events-none">
+    <div id="countdownOverlay" class="hidden absolute inset-0 z-[25] flex flex-col items-center justify-center bg-black/45 backdrop-blur-[2px] pointer-events-none">
       <div class="w-28 h-28 rounded-full bg-indigo-600/90 border-4 border-white/80 flex items-center justify-center shadow-2xl">
         <span id="countdownNumber" class="text-5xl font-bold text-white">5</span>
       </div>
@@ -291,7 +299,7 @@
         <span class="text-xs font-semibold text-emerald-200">הצילום מוכן!</span>
         <div class="flex items-center gap-2">
           <button id="previewVideoBtn" type="button" class="px-2.5 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-semibold rounded-lg transition">צפה בסרטון</button>
-          <a id="downloadLink" download="prompter-video.webm" class="px-2.5 py-1.5 bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-bold rounded-lg transition">הורד</a>
+          <a id="downloadLink" download="prompter-video.mp4" class="px-2.5 py-1.5 bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-bold rounded-lg transition">הורד</a>
         </div>
       </div>
 
@@ -563,6 +571,7 @@
           <button id="closeTakesModalBtn" type="button" class="text-xs text-zinc-400 hover:text-white px-2 py-1">סגור</button>
         </div>
         <div id="takesListContainer" class="flex flex-col gap-2 max-h-80 overflow-y-auto"></div>
+        <p id="takesStorageNote" class="text-[10px] text-zinc-500 text-center">הטייקים נשמרים במכשיר ונשארים גם לאחר סגירת האפליקציה.</p>
       </div>
     </div>
 
@@ -677,6 +686,7 @@
     const takesModal = document.getElementById('takesModal');
     const closeTakesModalBtn = document.getElementById('closeTakesModalBtn');
     const takesListContainer = document.getElementById('takesListContainer');
+    const takesStorageNote = document.getElementById('takesStorageNote');
     const settingsDrawer = document.getElementById('settingsDrawer');
     const toggleSettingsBtn = document.getElementById('toggleSettingsBtn');
     const closeSettingsDrawerBtn = document.getElementById('closeSettingsDrawerBtn');
@@ -850,6 +860,12 @@
     let bgImageObj = null;
     let chromaTolerance = 45;
     let selfieSeg = null;
+    let selfieSegLoading = false;
+    const MEDIAPIPE_BASES = [
+      './vendor/mediapipe/',
+      'https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/'
+    ];
+    let selfieSegBase = MEDIAPIPE_BASES[0];
     let selfieSegBusy = false;
     let latestSegMask = null;
     let bgLoopId = null;
@@ -888,6 +904,172 @@
     let editingCueId = null;
     let returnToVideoPreview = false;
     let captionCues = [...DEFAULT_CUES];
+
+    // ===== Video format helpers =====
+    // MP4 only with H.264 (plays in WhatsApp/iPhone/editors); a bare 'video/mp4' may hide VP9.
+    // Note: Chromium's MP4 muxer emits data only on stop, so crash-protection (per-second
+    // chunks) applies to WebM recordings; MP4 takes are saved the moment recording stops.
+    const RECORDER_MIME_CANDIDATES = [
+      'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+      'video/mp4;codecs=avc1,mp4a',
+      'video/mp4;codecs=avc1.42E01E',
+      'video/mp4;codecs=avc1',
+      'video/webm;codecs=vp9,opus',
+      'video/webm;codecs=vp8,opus',
+      'video/webm'
+    ];
+    function pickRecorderMime() {
+      if (typeof MediaRecorder === 'undefined' || typeof MediaRecorder.isTypeSupported !== 'function') return '';
+      return RECORDER_MIME_CANDIDATES.find((m) => MediaRecorder.isTypeSupported(m)) || '';
+    }
+    function createRecorder(stream) {
+      const mimeType = pickRecorderMime();
+      const opts = { videoBitsPerSecond: 6000000, audioBitsPerSecond: 128000 };
+      if (mimeType) opts.mimeType = mimeType;
+      try { return new MediaRecorder(stream, opts); } catch (e) { return new MediaRecorder(stream); }
+    }
+    function baseMime(mime) {
+      return String(mime || 'video/webm').split(';')[0].trim() || 'video/webm';
+    }
+    function extForMime(mime) {
+      return /mp4/i.test(mime || '') ? 'mp4' : 'webm';
+    }
+    function videoFileName(prefix, blobOrMime) {
+      const mime = typeof blobOrMime === 'string' ? blobOrMime : (blobOrMime && blobOrMime.type);
+      return `${prefix}.${extForMime(mime)}`;
+    }
+    function formatBytes(n) {
+      if (!n) return '0 MB';
+      return n >= 1073741824 ? `${(n / 1073741824).toFixed(2)} GB` : `${(n / 1048576).toFixed(1)} MB`;
+    }
+
+    // ===== Persistent takes (IndexedDB) =====
+    // Each recording is streamed to disk in 1-second chunks while recording, so a crash,
+    // a killed app or a closed tab loses at most ~1 second. Finished takes are stored whole.
+    const TakeStore = (() => {
+      let dbPromise = null;
+      const reqP = (r) => new Promise((res, rej) => { r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+      const txDone = (tx) => new Promise((res, rej) => {
+        tx.oncomplete = () => res();
+        tx.onerror = () => rej(tx.error);
+        tx.onabort = () => rej(tx.error || new Error('aborted'));
+      });
+      function open() {
+        if (!dbPromise) {
+          dbPromise = new Promise((res, rej) => {
+            const r = indexedDB.open('prompter_takes_db', 1);
+            r.onupgradeneeded = () => {
+              const db = r.result;
+              if (!db.objectStoreNames.contains('takes')) db.createObjectStore('takes', { keyPath: 'id' });
+              if (!db.objectStoreNames.contains('chunks')) {
+                db.createObjectStore('chunks', { autoIncrement: true }).createIndex('takeId', 'takeId');
+              }
+            };
+            r.onsuccess = () => res(r.result);
+            r.onerror = () => rej(r.error);
+          });
+          dbPromise.catch(() => { dbPromise = null; });
+        }
+        return dbPromise;
+      }
+      async function putMeta(rec) {
+        const db = await open();
+        const tx = db.transaction('takes', 'readwrite');
+        tx.objectStore('takes').put(rec);
+        return txDone(tx);
+      }
+      async function appendChunk(takeId, idx, blob) {
+        const db = await open();
+        const tx = db.transaction('chunks', 'readwrite');
+        tx.objectStore('chunks').add({ takeId, idx, blob });
+        return txDone(tx);
+      }
+      async function getChunks(takeId) {
+        const db = await open();
+        const tx = db.transaction('chunks', 'readonly');
+        const rows = await reqP(tx.objectStore('chunks').index('takeId').getAll(takeId));
+        return rows.sort((a, b) => a.idx - b.idx).map((r) => r.blob);
+      }
+      async function deleteChunks(takeId) {
+        const db = await open();
+        const tx = db.transaction('chunks', 'readwrite');
+        const keys = await reqP(tx.objectStore('chunks').index('takeId').getAllKeys(takeId));
+        keys.forEach((k) => tx.objectStore('chunks').delete(k));
+        return txDone(tx);
+      }
+      async function saveTake(rec) {
+        await putMeta({ ...rec, status: 'done' });
+        await deleteChunks(rec.id).catch(() => {});
+      }
+      async function deleteTake(id) {
+        const db = await open();
+        const tx = db.transaction('takes', 'readwrite');
+        tx.objectStore('takes').delete(id);
+        await txDone(tx);
+        await deleteChunks(id).catch(() => {});
+      }
+      // Loads finished takes and rebuilds takes that were interrupted mid-recording.
+      async function loadAll() {
+        const db = await open();
+        const rows = await reqP(db.transaction('takes', 'readonly').objectStore('takes').getAll());
+        const out = [];
+        for (const row of rows) {
+          if (row.status === 'done' && row.blob) { out.push(row); continue; }
+          const parts = await getChunks(row.id).catch(() => []);
+          if (parts.length === 0) { await deleteTake(row.id).catch(() => {}); continue; }
+          const blob = new Blob(parts, { type: row.mime || 'video/webm' });
+          const rec = { ...row, blob, durationSec: row.durationSec || parts.length, recovered: true };
+          delete rec.status;
+          await saveTake(rec).catch(() => {});
+          out.push(rec);
+        }
+        return out.sort((a, b) => a.number - b.number);
+      }
+      return { putMeta, appendChunk, saveTake, deleteTake, loadAll };
+    })();
+
+    function takeTitleSuffix(take) {
+      return take.recovered ? ' (שוחזר)' : '';
+    }
+
+    function addTakeToSession(rec) {
+      const take = { ...rec, url: URL.createObjectURL(rec.blob) };
+      savedTakes.push(take);
+      takeCounter = Math.max(takeCounter, take.number || 0);
+      updateTakesBadge();
+      return take;
+    }
+
+    async function persistAndAddTake(rec) {
+      const take = addTakeToSession(rec);
+      try {
+        await TakeStore.saveTake(rec);
+      } catch (e) {
+        take.unsaved = true;
+        statusHint.textContent = 'אזהרה: אין מקום לשמירת הטייק במכשיר — הורד אותו לפני סגירת האפליקציה';
+      }
+      return take;
+    }
+
+    async function restoreSavedTakes() {
+      try {
+        if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+        const rows = await TakeStore.loadAll();
+        rows.forEach((r) => addTakeToSession(r));
+        const recoveredCount = rows.filter((r) => r.recovered).length;
+        if (recoveredCount > 0) {
+          statusHint.textContent = `שוחזרו ${recoveredCount} טייקים שהקלטתם נקטעה — ראו ב"טייקים"`;
+        }
+      } catch (e) {}
+    }
+
+    async function updateStorageNote() {
+      try {
+        if (!navigator.storage || !navigator.storage.estimate) return;
+        const { usage, quota } = await navigator.storage.estimate();
+        takesStorageNote.textContent = `הטייקים נשמרים במכשיר ונשארים גם לאחר סגירת האפליקציה • בשימוש ${formatBytes(usage)} מתוך ${formatBytes(quota)}`;
+      } catch (e) {}
+    }
 
     function escapeHtml(str) {
       return str
@@ -1222,7 +1404,7 @@
       }
 
       if (style === 'broadcast' || style === 'dark') {
-        screenCaptionBox.className = `max-w-[94%] flex items-stretch gap-3 px-4 py-2.5 rounded-2xl bg-slate-950/88 backdrop-blur-md border border-white/15 shadow-[0_10px_30px_rgba(0,0,0,0.6)] text-right${anim}`;
+        screenCaptionBox.className = `max-w-[94%] flex items-stretch gap-3 px-4 py-2.5 rounded-2xl bg-slate-950/[0.88] backdrop-blur-md border border-white/15 shadow-[0_10px_30px_rgba(0,0,0,0.6)] text-right${anim}`;
         screenCaptionAccent.className = 'w-1.5 rounded-full bg-gradient-to-b from-cyan-400 to-indigo-500 shrink-0';
         screenCaptionMain.className = 'text-sm font-extrabold text-white tracking-tight leading-snug';
         screenCaptionSub.className = 'text-[11px] font-medium text-cyan-200/90 leading-tight mt-0.5';
@@ -1534,23 +1716,38 @@
         initSelfieSegInstance();
         return;
       }
+      if (selfieSegLoading) return;
+      selfieSegLoading = true;
       bgStatusNote.textContent = 'טוען מודל הפרדת רקע (AI)...';
-      const script = document.createElement('script');
-      script.src = 'https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js';
-      script.onload = () => {
-        initSelfieSegInstance();
-        bgStatusNote.textContent = 'מודל הפרדת הרקע פעיל!';
+      // Bundled copy first (offline), CDN only as a fallback
+      const tryLoad = (baseIdx) => {
+        const base = MEDIAPIPE_BASES[baseIdx];
+        const script = document.createElement('script');
+        script.src = `${base}selfie_segmentation.js`;
+        script.onload = () => {
+          selfieSegBase = base;
+          selfieSegLoading = false;
+          initSelfieSegInstance();
+          bgStatusNote.textContent = 'מודל הפרדת הרקע פעיל!';
+        };
+        script.onerror = () => {
+          script.remove();
+          if (baseIdx + 1 < MEDIAPIPE_BASES.length) {
+            tryLoad(baseIdx + 1);
+          } else {
+            selfieSegLoading = false;
+            bgStatusNote.textContent = 'לא ניתן לטעון את מודל ה-AI — ניתן להשתמש במצב מסך ירוק.';
+          }
+        };
+        document.head.appendChild(script);
       };
-      script.onerror = () => {
-        bgStatusNote.textContent = 'לא ניתן לטעון מודל AI ללא אינטרנט — ניתן להשתמש במצב מסך ירוק.';
-      };
-      document.head.appendChild(script);
+      tryLoad(0);
     }
 
     function initSelfieSegInstance() {
       if (!window.SelfieSegmentation || selfieSeg) return;
       selfieSeg = new window.SelfieSegmentation({
-        locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/${file}`
+        locateFile: (file) => `${selfieSegBase}${file}`
       });
       selfieSeg.setOptions({ modelSelection: 1 });
       selfieSeg.onResults((results) => {
@@ -1802,11 +1999,11 @@
 
         ctx.fillStyle = '#ffffff';
         ctx.textAlign = 'right';
-        ctx.font = '800 21px Heebo, Inter, sans-serif';
+        ctx.font = '800 21px Heebo, sans-serif';
         ctx.fillText(cue.main, boxX + boxW - 30, boxY + 32, boxW - 48);
         if (hasSub) {
           ctx.fillStyle = '#a5f3fc';
-          ctx.font = '600 14px Heebo, Inter, sans-serif';
+          ctx.font = '600 14px Heebo, sans-serif';
           ctx.fillText(cue.sub, boxX + boxW - 30, boxY + 58, boxW - 48);
         }
       } else if (style === 'gradient' || style === 'indigo') {
@@ -1820,11 +2017,11 @@
         ctx.fill();
         ctx.fillStyle = '#ffffff';
         ctx.textAlign = 'center';
-        ctx.font = '800 21px Heebo, Inter, sans-serif';
+        ctx.font = '800 21px Heebo, sans-serif';
         ctx.fillText(cue.main, boxX + boxW / 2, boxY + 32, boxW - 28);
         if (hasSub) {
           ctx.fillStyle = 'rgba(255,255,255,0.9)';
-          ctx.font = '600 14px Heebo, Inter, sans-serif';
+          ctx.font = '600 14px Heebo, sans-serif';
           ctx.fillText(cue.sub, boxX + boxW / 2, boxY + 58, boxW - 28);
         }
       } else if (style === 'cinematic') {
@@ -1832,7 +2029,7 @@
         ctx.shadowColor = 'rgba(0,0,0,0.95)';
         ctx.shadowBlur = 12;
         ctx.fillStyle = '#ffffff';
-        ctx.font = '800 24px Heebo, Inter, sans-serif';
+        ctx.font = '800 24px Heebo, sans-serif';
         ctx.fillText(cue.main, boxX + boxW / 2, boxY + 28, boxW);
         ctx.shadowBlur = 0;
         ctx.fillStyle = '#fbbf24';
@@ -1841,7 +2038,7 @@
         ctx.fill();
         if (hasSub) {
           ctx.fillStyle = '#fde68a';
-          ctx.font = '600 15px Heebo, Inter, sans-serif';
+          ctx.font = '600 15px Heebo, sans-serif';
           ctx.fillText(cue.sub, boxX + boxW / 2, boxY + 62, boxW);
         }
       } else if (style === 'gold') {
@@ -1860,16 +2057,16 @@
         ctx.strokeRect(boxX, frameY, boxW, frameH);
         ctx.fillStyle = '#18181b';
         ctx.textAlign = 'center';
-        ctx.font = '800 21px Heebo, Inter, sans-serif';
+        ctx.font = '800 21px Heebo, sans-serif';
         ctx.fillText(cue.main, boxX + boxW / 2, frameY + 34, boxW - 24);
         if (hasSub) {
           ctx.fillStyle = '#27272a';
-          ctx.font = '500 17px Heebo, Inter, sans-serif';
+          ctx.font = '500 17px Heebo, sans-serif';
           ctx.fillText(cue.sub, boxX + boxW / 2, frameY + 64, boxW - 24);
         }
       } else if (style === 'glow') {
         ctx.textAlign = 'center';
-        ctx.font = '800 26px Heebo, Inter, sans-serif';
+        ctx.font = '800 26px Heebo, sans-serif';
         ctx.shadowColor = '#a855f7';
         ctx.shadowBlur = 24;
         ctx.fillStyle = '#f0f9ff';
@@ -1879,12 +2076,12 @@
         ctx.fillText(cue.main, boxX + boxW / 2, boxY + 28, boxW);
         if (hasSub) {
           ctx.fillStyle = '#f5d0fe';
-          ctx.font = '700 15px Heebo, Inter, sans-serif';
+          ctx.font = '700 15px Heebo, sans-serif';
           ctx.fillText(cue.sub, boxX + boxW / 2, boxY + 56, boxW);
         }
       } else if (style === 'outline3d') {
         ctx.textAlign = 'center';
-        ctx.font = '900 26px Heebo, Inter, sans-serif';
+        ctx.font = '900 26px Heebo, sans-serif';
         ctx.fillStyle = '#4f46e5';
         ctx.fillText(cue.main, boxX + boxW / 2 + 3, boxY + 31, boxW);
         ctx.lineWidth = 5;
@@ -1898,7 +2095,7 @@
           ctx.roundRect(boxX + boxW / 2 - (boxW * 0.65) / 2, boxY + 42, boxW * 0.65, 24, 6);
           ctx.fill();
           ctx.fillStyle = '#ffffff';
-          ctx.font = '700 13px Heebo, Inter, sans-serif';
+          ctx.font = '700 13px Heebo, sans-serif';
           ctx.fillText(cue.sub, boxX + boxW / 2, boxY + 59, boxW * 0.6);
         }
       } else {
@@ -1910,7 +2107,7 @@
         ctx.fill();
         ctx.fillStyle = '#000000';
         ctx.textAlign = 'center';
-        ctx.font = '800 20px Heebo, Inter, sans-serif';
+        ctx.font = '800 20px Heebo, sans-serif';
         ctx.fillText(cue.main, 0, 7, boxW - 24);
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         if (hasSub) {
@@ -1920,7 +2117,7 @@
           ctx.fill();
           ctx.fillStyle = '#ffffff';
           ctx.textAlign = 'center';
-          ctx.font = '700 13px Heebo, Inter, sans-serif';
+          ctx.font = '700 13px Heebo, sans-serif';
           ctx.fillText(cue.sub, boxX + boxW / 2, boxY + 67, boxW * 0.68);
         }
       }
@@ -2017,11 +2214,11 @@
 
           ctx.fillStyle = '#ffffff';
           ctx.textAlign = 'right';
-          ctx.font = '800 21px Heebo, Inter, sans-serif';
+          ctx.font = '800 21px Heebo, sans-serif';
           ctx.fillText(cue.main, boxX + boxW - 30, boxY + 32, boxW - 48);
           if (hasSub) {
             ctx.fillStyle = '#a5f3fc';
-            ctx.font = '600 14px Heebo, Inter, sans-serif';
+            ctx.font = '600 14px Heebo, sans-serif';
             ctx.fillText(cue.sub, boxX + boxW - 30, boxY + 58, boxW - 48);
           }
         } else if (style === 'gradient' || style === 'indigo') {
@@ -2039,11 +2236,11 @@
 
           ctx.fillStyle = '#ffffff';
           ctx.textAlign = 'center';
-          ctx.font = '800 21px Heebo, Inter, sans-serif';
+          ctx.font = '800 21px Heebo, sans-serif';
           ctx.fillText(cue.main, boxX + boxW / 2, boxY + 32, boxW - 28);
           if (hasSub) {
             ctx.fillStyle = 'rgba(255,255,255,0.9)';
-            ctx.font = '600 14px Heebo, Inter, sans-serif';
+            ctx.font = '600 14px Heebo, sans-serif';
             ctx.fillText(cue.sub, boxX + boxW / 2, boxY + 58, boxW - 28);
           }
         } else if (style === 'cinematic') {
@@ -2051,7 +2248,7 @@
           ctx.shadowColor = 'rgba(0,0,0,0.95)';
           ctx.shadowBlur = 12;
           ctx.fillStyle = '#ffffff';
-          ctx.font = '800 24px Heebo, Inter, sans-serif';
+          ctx.font = '800 24px Heebo, sans-serif';
           ctx.fillText(cue.main, w / 2, boxY + 28, boxW);
           ctx.shadowBlur = 0;
 
@@ -2064,7 +2261,7 @@
             ctx.shadowColor = 'rgba(0,0,0,0.95)';
             ctx.shadowBlur = 8;
             ctx.fillStyle = '#fde68a';
-            ctx.font = '600 15px Heebo, Inter, sans-serif';
+            ctx.font = '600 15px Heebo, sans-serif';
             ctx.fillText(cue.sub, w / 2, boxY + 62, boxW);
           }
         } else if (style === 'gold') {
@@ -2088,17 +2285,17 @@
 
           ctx.fillStyle = '#18181b';
           ctx.textAlign = 'center';
-          ctx.font = '800 21px Heebo, Inter, sans-serif';
+          ctx.font = '800 21px Heebo, sans-serif';
           ctx.fillText(cue.main, frameX + frameW / 2, frameY + 34, frameW - 24);
 
           if (hasSub) {
             ctx.fillStyle = '#27272a';
-            ctx.font = '500 17px Heebo, Inter, sans-serif';
+            ctx.font = '500 17px Heebo, sans-serif';
             ctx.fillText(cue.sub, frameX + frameW / 2, frameY + 64, frameW - 24);
           }
         } else if (style === 'glow') {
           ctx.textAlign = 'center';
-          ctx.font = '800 26px Heebo, Inter, sans-serif';
+          ctx.font = '800 26px Heebo, sans-serif';
           ctx.shadowColor = '#a855f7';
           ctx.shadowBlur = 24;
           ctx.fillStyle = '#f0f9ff';
@@ -2110,12 +2307,12 @@
             ctx.shadowColor = '#d946ef';
             ctx.shadowBlur = 10;
             ctx.fillStyle = '#f5d0fe';
-            ctx.font = '700 15px Heebo, Inter, sans-serif';
+            ctx.font = '700 15px Heebo, sans-serif';
             ctx.fillText(cue.sub, w / 2, boxY + 56, boxW);
           }
         } else if (style === 'outline3d') {
           ctx.textAlign = 'center';
-          ctx.font = '900 26px Heebo, Inter, sans-serif';
+          ctx.font = '900 26px Heebo, sans-serif';
           // 3D indigo offset shadow
           ctx.fillStyle = '#4f46e5';
           ctx.fillText(cue.main, w / 2 + 3, boxY + 31, boxW);
@@ -2131,7 +2328,7 @@
             ctx.roundRect(w / 2 - (boxW * 0.65) / 2, boxY + 42, boxW * 0.65, 24, 6);
             ctx.fill();
             ctx.fillStyle = '#ffffff';
-            ctx.font = '700 13px Heebo, Inter, sans-serif';
+            ctx.font = '700 13px Heebo, sans-serif';
             ctx.fillText(cue.sub, w / 2, boxY + 59, boxW * 0.6);
           }
         } else {
@@ -2147,7 +2344,7 @@
           ctx.shadowBlur = 0;
           ctx.fillStyle = '#000000';
           ctx.textAlign = 'center';
-          ctx.font = '800 20px Heebo, Inter, sans-serif';
+          ctx.font = '800 20px Heebo, sans-serif';
           ctx.fillText(cue.main, 0, 7, boxW - 24);
           ctx.setTransform(1, 0, 0, 1, 0, 0);
 
@@ -2158,7 +2355,7 @@
             ctx.fill();
             ctx.fillStyle = '#ffffff';
             ctx.textAlign = 'center';
-            ctx.font = '700 13px Heebo, Inter, sans-serif';
+            ctx.font = '700 13px Heebo, sans-serif';
             ctx.fillText(cue.sub, w / 2, boxY + 67, boxW * 0.68);
           }
         }
@@ -2279,36 +2476,53 @@
             streamToRecord = canvasStream;
           }
 
-          mediaRecorder = new MediaRecorder(streamToRecord);
-          mediaRecorder.ondataavailable = (event) => {
+          const recorder = createRecorder(streamToRecord);
+          mediaRecorder = recorder;
+          const mime = baseMime(recorder.mimeType || pickRecorderMime());
+          takeCounter += 1;
+          const takeMeta = {
+            id: Date.now(),
+            number: takeCounter,
+            durationSec: 0,
+            timeStr: new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }),
+            ratio: aspectRatio,
+            mime,
+            status: 'recording'
+          };
+          const chunks = [];
+          let chunkIdx = 0;
+          // WebM is streamed to disk every second (crash-safe). MP4 delivers data only on stop,
+          // so it is written once, when the take is finalised.
+          const streamToDisk = extForMime(mime) === 'webm';
+          // Writes are chained so they land in order and finish before the take is finalised
+          let writeChain = streamToDisk ? TakeStore.putMeta(takeMeta).catch(() => {}) : Promise.resolve();
+          recorder.ondataavailable = (event) => {
             if (event.data && event.data.size > 0) {
-              recordedChunks.push(event.data);
+              chunks.push(event.data);
+              if (!streamToDisk) return;
+              const idx = chunkIdx++;
+              const data = event.data;
+              writeChain = writeChain.then(() => TakeStore.appendChunk(takeMeta.id, idx, data)).catch(() => {});
             }
           };
-          mediaRecorder.onstop = () => {
-            if (recordedChunks.length > 0) {
-              const blob = new Blob(recordedChunks, { type: 'video/webm' });
-              lastVideoUrl = URL.createObjectURL(blob);
-              takeCounter += 1;
-              const now = new Date();
-              const timeStr = now.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
-              lastExportedBlob = blob;
-              savedTakes.push({
-                id: Date.now(),
-                number: takeCounter,
-                durationSec: secondsElapsed,
-                timeStr,
-                ratio: aspectRatio,
-                url: lastVideoUrl,
-                blob
-              });
-              updateTakesBadge();
-              downloadLink.href = lastVideoUrl;
-              downloadLink.download = `take-${takeCounter}.webm`;
-              downloadArea.classList.remove('hidden');
+          recorder.onstop = async () => {
+            if (chunks.length === 0) {
+              writeChain.then(() => TakeStore.deleteTake(takeMeta.id)).catch(() => {});
+              return;
             }
+            const blob = new Blob(chunks, { type: mime });
+            await writeChain;
+            const rec = { ...takeMeta, durationSec: secondsElapsed, blob };
+            delete rec.status;
+            const take = await persistAndAddTake(rec);
+            lastVideoUrl = take.url;
+            lastExportedBlob = blob;
+            downloadLink.href = take.url;
+            downloadLink.download = videoFileName(`take-${take.number}`, mime);
+            downloadArea.classList.remove('hidden');
           };
-          mediaRecorder.start();
+          recordedChunks = chunks;
+          recorder.start(1000);
         } catch (e) {}
       }
 
@@ -2368,43 +2582,76 @@
       renderScreenCaption(0);
     }
 
+    // Base64-encodes a slice of a Blob. Slice sizes are multiples of 3 bytes so
+    // consecutive base64 pieces can be appended without padding in the middle.
+    function blobSliceToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(String(reader.result || '').split(',')[1] || '');
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    const NATIVE_WRITE_SLICE = 3 * 1024 * 1024; // 3 MB per write, keeps memory flat for long videos
+
+    async function writeBlobInSlices(fs, blob, path, directory, onProgress) {
+      const total = blob.size;
+      let offset = 0;
+      let first = true;
+      do {
+        const end = Math.min(total, offset + NATIVE_WRITE_SLICE);
+        const data = await blobSliceToBase64(blob.slice(offset, end));
+        if (first) {
+          await fs.writeFile({ path, data, directory, recursive: true });
+          first = false;
+        } else {
+          await fs.appendFile({ path, data, directory });
+        }
+        offset = end;
+        if (onProgress) onProgress(total ? Math.round((offset / total) * 100) : 100);
+      } while (offset < total);
+      return fs.getUri({ path, directory });
+    }
+
+    // Where a video goes on Android, in order of preference.
+    const NATIVE_SAVE_TARGETS = [
+      { directory: 'EXTERNAL_STORAGE', folder: 'Movies/Prompter Studio', label: 'גלריה › Movies/Prompter Studio' },
+      { directory: 'DOCUMENTS', folder: 'Prompter Studio', label: 'Documents/Prompter Studio' },
+      { directory: 'CACHE', folder: '', label: '' } // last resort: temporary file, shared only
+    ];
+
     async function saveOrDownloadVideo(blob, fileName, statusEl) {
       if (!blob) return;
+      const setStatus = (text) => {
+        if (!statusEl) return;
+        statusEl.classList.remove('hidden');
+        statusEl.textContent = text;
+      };
+
       // 1. Native Android APK (Capacitor Filesystem + Share)
       const cap = window.Capacitor;
-      if (cap && cap.Plugins && cap.Plugins.Filesystem) {
-        try {
-          if (statusEl) {
-            statusEl.classList.remove('hidden');
-            statusEl.textContent = 'שומר קובץ למכשיר...';
+      const fs = cap && cap.Plugins && cap.Plugins.Filesystem;
+      if (fs && typeof fs.writeFile === 'function') {
+        try { if (typeof fs.requestPermissions === 'function') await fs.requestPermissions(); } catch (e) {}
+        for (const target of NATIVE_SAVE_TARGETS) {
+          const path = target.folder ? `${target.folder}/${fileName}` : fileName;
+          try {
+            setStatus('שומר קובץ למכשיר... 0%');
+            const saved = await writeBlobInSlices(fs, blob, path, target.directory,
+              (pct) => setStatus(`שומר קובץ למכשיר... ${pct}%`));
+            setStatus(target.label ? `נשמר במכשיר (${target.label}/${fileName})` : 'הקובץ מוכן לשיתוף');
+            if (cap.Plugins.Share) {
+              try {
+                await cap.Plugins.Share.share({ title: 'סרטון מהפרומפטר', url: saved.uri });
+              } catch (e) {} // user closed the share sheet
+            }
+            return;
+          } catch (err) {
+            try { await fs.deleteFile({ path, directory: target.directory }); } catch (e) {}
           }
-          const base64 = await new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onloadend = () => {
-              const res = String(reader.result || '');
-              resolve(res.split(',')[1] || '');
-            };
-            reader.onerror = reject;
-            reader.readAsDataURL(blob);
-          });
-          const saved = await cap.Plugins.Filesystem.writeFile({
-            path: fileName,
-            data: base64,
-            directory: 'DOCUMENTS'
-          });
-          if (statusEl) {
-            statusEl.textContent = `נשמר במכשיר (Documents/${fileName})`;
-          }
-          if (cap.Plugins.Share) {
-            await cap.Plugins.Share.share({
-              title: 'סרטון מהפרומפטר',
-              url: saved.uri
-            });
-          }
-          return;
-        } catch (err) {
-          if (statusEl) statusEl.textContent = 'שגיאה בשמירה למכשיר, מנסה הורדה רגילה...';
         }
+        setStatus('שגיאה בשמירה למכשיר, מנסה הורדה רגילה...');
       }
 
       // 2. Browser fallback (<a download>)
@@ -2415,10 +2662,8 @@
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      if (statusEl) {
-        statusEl.classList.remove('hidden');
-        statusEl.textContent = `הסרטון ירד לתיקיית ההורדות (${fileName})`;
-      }
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      setStatus(`הסרטון ירד לתיקיית ההורדות (${fileName})`);
     }
 
     function getMaxScrollY() {
@@ -2452,7 +2697,7 @@
 
     function renderTakesList() {
       if (savedTakes.length === 0) {
-        takesListContainer.innerHTML = '<p class="text-xs text-zinc-400 text-center py-6">עדיין לא צולמו טייקים בסשן זה. לחץ על הכפתור האדום כדי לצלם טייק ראשון!</p>';
+        takesListContainer.innerHTML = '<p class="text-xs text-zinc-400 text-center py-6">עדיין לא צולמו טייקים. לחץ על הכפתור האדום כדי לצלם טייק ראשון!</p>';
         return;
       }
       takesListContainer.innerHTML = '';
@@ -2464,10 +2709,10 @@
         info.className = 'flex flex-col min-w-0';
         const title = document.createElement('span');
         title.className = 'text-xs font-bold text-white';
-        title.textContent = `טייק #${take.number} • ${formatDuration(take.durationSec)}`;
+        title.textContent = `טייק #${take.number} • ${formatDuration(take.durationSec)}${takeTitleSuffix(take)}`;
         const meta = document.createElement('span');
         meta.className = 'text-[10px] text-zinc-400';
-        meta.textContent = `${take.timeStr} | יחס ${take.ratio}`;
+        meta.textContent = `${take.timeStr} | יחס ${take.ratio} | ${extForMime(take.mime || (take.blob && take.blob.type)).toUpperCase()} • ${formatBytes(take.blob ? take.blob.size : 0)}${take.unsaved ? ' | לא נשמר במכשיר!' : ''}`;
         info.appendChild(title);
         info.appendChild(meta);
 
@@ -2484,7 +2729,7 @@
           lastExportedBlob = take.blob || null;
           recordedVideoPlayer.src = take.url;
           resetTrimEndUI();
-          saveExportedVideoBtn.dataset.filename = `take-${take.number}.webm`;
+          saveExportedVideoBtn.dataset.filename = videoFileName(`take-${take.number}`, take.blob);
           saveExportedVideoBtn.classList.remove('hidden');
           exportStatusText.classList.add('hidden');
           videoPreviewModal.classList.remove('hidden');
@@ -2495,18 +2740,21 @@
         dlBtn.className = 'px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-[11px] font-bold text-black';
         dlBtn.textContent = 'הורד';
         dlBtn.addEventListener('click', () => {
-          saveOrDownloadVideo(take.blob, `take-${take.number}.webm`, null);
+          saveOrDownloadVideo(take.blob, videoFileName(`take-${take.number}`, take.blob), null);
         });
 
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
         delBtn.className = 'px-2 py-1 rounded-lg bg-red-950/50 hover:bg-red-900/60 text-[11px] text-red-300';
         delBtn.textContent = 'מחק';
-        delBtn.addEventListener('click', () => {
+        delBtn.addEventListener('click', async () => {
+          if (!window.confirm(`למחוק את טייק #${take.number} לצמיתות?`)) return;
           URL.revokeObjectURL(take.url);
           savedTakes = savedTakes.filter((t) => t.id !== take.id);
+          await TakeStore.deleteTake(take.id).catch(() => {});
           updateTakesBadge();
           renderTakesList();
+          updateStorageNote();
         });
 
         btns.appendChild(watchBtn);
@@ -2650,6 +2898,7 @@
 
     takesBtn.addEventListener('click', () => {
       renderTakesList();
+      updateStorageNote();
       takesModal.classList.remove('hidden');
     });
 
@@ -3048,15 +3297,16 @@
         }
 
         const chunks = [];
-        const expRecorder = new MediaRecorder(stream);
+        const expRecorder = createRecorder(stream);
+        const expMime = baseMime(expRecorder.mimeType || pickRecorderMime());
         expRecorder.ondataavailable = (ev) => {
           if (ev.data && ev.data.size > 0) chunks.push(ev.data);
         };
-        expRecorder.onstop = () => {
-          const outBlob = new Blob(chunks, { type: 'video/webm' });
+        expRecorder.onstop = async () => {
+          const outBlob = new Blob(chunks, { type: expMime });
           lastExportedBlob = outBlob;
           const outUrl = URL.createObjectURL(outBlob);
-          const fileName = `prompter-export-${Date.now()}.webm`;
+          const fileName = videoFileName(`prompter-export-${Date.now()}`, expMime);
           lastVideoUrl = outUrl;
           recordedVideoPlayer.src = outUrl;
           downloadLink.href = outUrl;
@@ -3066,16 +3316,15 @@
           downloadArea.classList.remove('hidden');
 
           takeCounter += 1;
-          savedTakes.push({
+          await persistAndAddTake({
             id: Date.now(),
             number: takeCounter,
             durationSec: Math.round(targetEnd),
             timeStr: new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }) + ' (מיוצא)',
             ratio: aspectRatio,
-            url: outUrl,
+            mime: expMime,
             blob: outBlob
           });
-          updateTakesBadge();
 
           exportWithCaptionsBtn.disabled = false;
           exportStatusText.textContent = 'הסרטון יוצא בהצלחה! לחץ על "שמור סרטון"';
@@ -3124,22 +3373,21 @@
           if (typeof recordedVideoPlayer.captureStream === 'function') {
             recordedVideoPlayer.captureStream().getAudioTracks().forEach((t) => s2.addTrack(t));
           }
-          expRecorder2 = new MediaRecorder(s2);
+          expRecorder2 = createRecorder(s2);
+          const expMime2 = baseMime(expRecorder2.mimeType || pickRecorderMime());
           expRecorder2.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks2.push(ev.data); };
-          expRecorder2.onstop = () => {
-            const b2 = new Blob(chunks2, { type: 'video/webm' });
-            const u2 = URL.createObjectURL(b2);
+          expRecorder2.onstop = async () => {
+            const b2 = new Blob(chunks2, { type: expMime2 });
             takeCounter += 1;
-            savedTakes.push({
+            await persistAndAddTake({
               id: Date.now() + 1,
               number: takeCounter,
               durationSec: Math.round(targetEnd),
               timeStr: new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }) + ' (DualShot 16:9)',
               ratio: '16:9',
-              url: u2,
+              mime: expMime2,
               blob: b2
             });
-            updateTakesBadge();
           };
           expRecorder2.start();
         }
@@ -3177,7 +3425,7 @@
       recordedVideoPlayer.src = lastVideoUrl;
       previewSecondsBadge.textContent = '0.0 שניות';
       resetTrimEndUI();
-      saveExportedVideoBtn.dataset.filename = `prompter-video-${Date.now()}.webm`;
+      saveExportedVideoBtn.dataset.filename = videoFileName(`prompter-video-${Date.now()}`, lastExportedBlob);
       saveExportedVideoBtn.classList.remove('hidden');
       exportStatusText.classList.add('hidden');
       videoPreviewModal.classList.remove('hidden');
@@ -3187,19 +3435,19 @@
       const cap = window.Capacitor;
       if (cap && cap.Plugins && cap.Plugins.Filesystem && lastExportedBlob) {
         e.preventDefault();
-        saveOrDownloadVideo(lastExportedBlob, downloadLink.download || `prompter-video-${Date.now()}.webm`, null);
+        saveOrDownloadVideo(lastExportedBlob, downloadLink.download || videoFileName(`prompter-video-${Date.now()}`, lastExportedBlob), null);
       }
     });
 
     saveExportedVideoBtn.addEventListener('click', async () => {
       if (!lastExportedBlob) return;
-      const fileName = saveExportedVideoBtn.dataset.filename || `prompter-video-${Date.now()}.webm`;
+      const fileName = saveExportedVideoBtn.dataset.filename || videoFileName(`prompter-video-${Date.now()}`, lastExportedBlob);
       const cap = window.Capacitor;
       if (cap && cap.Plugins && cap.Plugins.Filesystem) {
         await saveOrDownloadVideo(lastExportedBlob, fileName, exportStatusText);
         return;
       }
-      const file = new File([lastExportedBlob], fileName, { type: 'video/webm' });
+      const file = new File([lastExportedBlob], fileName, { type: baseMime(lastExportedBlob.type) });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
           await navigator.share({ files: [file], title: 'סרטון מהפרומפטר' });
@@ -3503,7 +3751,18 @@
 
     // Initialize App
     loadSavedState();
+    restoreSavedTakes();
     window.addEventListener('load', initCamera);
+    // Leaving the app mid-recording (home button, incoming call): Android may cut the camera
+    // and later kill the app, so finish the take now — it is saved to the device immediately.
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'hidden') return;
+      if (isCountingDown) cancelCountdown();
+      if (isRecording) {
+        stopRecording();
+        statusHint.textContent = 'ההקלטה נעצרה כשיצאת מהאפליקציה — הטייק נשמר ב"טייקים"';
+      }
+    });
     ['pointerdown', 'touchstart', 'click'].forEach((evt) => {
       document.addEventListener(evt, ensureAudioUnlocked, { passive: true });
     });

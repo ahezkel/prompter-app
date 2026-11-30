@@ -23,26 +23,41 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install dependencies and initialize Android
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build offline web assets (Tailwind, fonts, MediaPipe)
+        run: npm run build:web
+
+      - name: Initialize Android
         run: |
-          npm install
           npx cap add android
           npx cap sync android
 
-      - name: Add Camera & Microphone permissions to AndroidManifest.xml
+      - name: Add permissions to AndroidManifest.xml
         run: |
           python3 - << 'PY'
           manifest_path = "android/app/src/main/AndroidManifest.xml"
           with open(manifest_path, "r") as f:
               content = f.read()
-          perms = """    <uses-permission android:name="android.permission.CAMERA" />
-              <uses-permission android:name="android.permission.RECORD_AUDIO" />
-              <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
-              <uses-permission android:name="android.permission.WAKE_LOCK" />"""
-          if "android.permission.CAMERA" not in content:
-              content = content.replace("<application", perms + "\n    <application", 1)
+          perms = [
+              '<uses-permission android:name="android.permission.CAMERA" />',
+              '<uses-permission android:name="android.permission.RECORD_AUDIO" />',
+              '<uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />',
+              '<uses-permission android:name="android.permission.WAKE_LOCK" />',
+              # Saving videos to Movies/ on Android 9-10 (newer versions need no permission)
+              '<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />',
+              '<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />',
+          ]
+          missing = [p for p in perms if p.split('"')[1] not in content]
+          if missing:
+              block = "".join("    " + p + "\n" for p in missing)
+              content = content.replace("<application", block + "    <application", 1)
+          if "requestLegacyExternalStorage" not in content:
+              content = content.replace("<application", '<application android:requestLegacyExternalStorage="true"', 1)
           with open(manifest_path, "w") as f:
               f.write(content)
+          print(content)
           PY
 
       - name: Build Debug APK
