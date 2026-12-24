@@ -1,0 +1,4 @@
+node_modules/
+android/
+# Large binaries copied from node_modules by `npm run build:web`
+www/vendor/mediapipe/
