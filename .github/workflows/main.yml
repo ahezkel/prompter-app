@@ -34,6 +34,12 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Install native MainActivity (Bluetooth remote handling)
+        run: |
+          target=$(find android/app/src/main/java -name MainActivity.java | head -n 1)
+          test -n "$target"
+          cp native/MainActivity.java "$target"
+
       - name: Add permissions to AndroidManifest.xml
         run: |
           python3 - << 'PY'

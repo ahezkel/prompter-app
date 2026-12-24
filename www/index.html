@@ -143,6 +143,9 @@
         <div id="tapPauseBadge" class="hidden absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full bg-amber-400 text-black text-[10px] font-bold pointer-events-none">
           מושהה (הקש להמשך)
         </div>
+        <div id="recPausedBadge" class="hidden absolute top-2 right-2 z-10 px-2.5 py-1 rounded-full bg-red-600 text-white text-[11px] font-bold pointer-events-none">
+          ⏸ ההקלטה מושהית
+        </div>
         <div id="prompterTrack" class="pt-11 pb-40 text-right will-change-transform" style="padding-left: 16px; padding-right: 16px;">
           <div id="scriptContent" class="font-semibold text-white drop-shadow whitespace-pre-line" style="font-size: 28px; line-height: 1.6;"></div>
         </div>
@@ -276,7 +279,7 @@
 
       <!-- Bluetooth Remote Toggle -->
       <label class="w-full bg-zinc-900/85 border border-white/10 rounded-2xl px-3.5 py-1.5 backdrop-blur-md flex items-center justify-between cursor-pointer">
-        <span class="text-[11px] text-zinc-200 font-semibold">שליטה משלט בלוטות׳ (צילום ומהירות)</span>
+        <span class="text-[11px] text-zinc-200 font-semibold leading-tight">שלט בלוטות׳: לחיצה – התחלה / השהיה / המשך<br><span class="text-zinc-400 font-normal">לחיצה כפולה – סיום ושמירת הטייק</span></span>
         <input id="remoteToggle" type="checkbox" checked class="w-4 h-4 accent-emerald-500" />
       </label>
       </div>
@@ -697,6 +700,7 @@
     const prompterWrapper = document.getElementById('prompterWrapper');
     const focusBand = document.getElementById('focusBand');
     const tapPauseBadge = document.getElementById('tapPauseBadge');
+    const recPausedBadge = document.getElementById('recPausedBadge');
     const heightSlider = document.getElementById('heightSlider');
     const heightValueLabel = document.getElementById('heightValueLabel');
     const marginSlider = document.getElementById('marginSlider');
@@ -887,6 +891,9 @@
     let selectedCueStyle = 'broadcast';
     let lastRenderedCueId = null;
     let recordingStartPerf = 0;
+    let isRecordingPaused = false;
+    let recordingPausedAt = 0;
+    let remotePressTimer = null;
     let captionHideTimeout = null;
     let previewLastCueId = null;
     let previewHideTimeout = null;
@@ -2541,21 +2548,93 @@
       recordingStartPerf = performance.now();
       updateTimerDisplay();
       renderScreenCaption(secondsElapsed);
-      clearInterval(timerInterval);
-      timerInterval = setInterval(() => {
-        secondsElapsed += 1;
-        updateTimerDisplay();
-        renderScreenCaption(secondsElapsed);
-      }, 1000);
+      isRecordingPaused = false;
+      startRecordingTimer();
 
       lastFrameTime = null;
       cancelAnimationFrame(scrollAnimId);
       scrollAnimId = requestAnimationFrame(scrollStep);
     }
 
+    function startRecordingTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        secondsElapsed += 1;
+        updateTimerDisplay();
+        renderScreenCaption(secondsElapsed);
+      }, 1000);
+    }
+
+    // Real pause: the video file gets no dead time, the timer, captions and scrolling freeze.
+    function pauseRecording() {
+      if (!isRecording || isRecordingPaused) return;
+      isRecordingPaused = true;
+      recordingPausedAt = performance.now();
+      try { if (mediaRecorder && mediaRecorder.state === 'recording') mediaRecorder.pause(); } catch (e) {}
+      clearInterval(timerInterval);
+      cancelAnimationFrame(scrollAnimId);
+      isScrollPaused = true;
+      tapPauseBadge.classList.add('hidden');
+      recPausedBadge.classList.remove('hidden');
+      recDot.classList.remove('animate-pulse');
+      pauseScrollBtn.textContent = 'המשך';
+      statusHint.textContent = 'ההקלטה מושהית — לחיצה בשלט ממשיכה, לחיצה כפולה מסיימת ושומרת';
+    }
+
+    function resumeRecording() {
+      if (!isRecording || !isRecordingPaused) return;
+      isRecordingPaused = false;
+      recordingStartPerf += performance.now() - recordingPausedAt; // keep caption timing in sync with the file
+      try { if (mediaRecorder && mediaRecorder.state === 'paused') mediaRecorder.resume(); } catch (e) {}
+      startRecordingTimer();
+      isScrollPaused = false;
+      recPausedBadge.classList.add('hidden');
+      recDot.classList.add('animate-pulse');
+      lastFrameTime = null;
+      cancelAnimationFrame(scrollAnimId);
+      scrollAnimId = requestAnimationFrame(scrollStep);
+      pauseScrollBtn.textContent = 'השהה';
+      statusHint.textContent = voiceScrollEnabled
+        ? 'מצב קולי פעיל — דבר כדי לגלול'
+        : 'מקליט וגולל... לחץ שוב לעצירה';
+    }
+
+    // Bluetooth remote (tripod shutter button):
+    //   not recording -> start immediately; recording -> pause / resume; double press -> stop & save.
+    const REMOTE_DOUBLE_PRESS_MS = 450;
+    function handleRemotePress() {
+      const now = performance.now();
+      if (now - lastRemoteActionAt < 150) return; // one press reported twice (e.g. volume + enter)
+      lastRemoteActionAt = now;
+      ensureAudioUnlocked();
+      if (!isRecording) {
+        clearTimeout(remotePressTimer);
+        remotePressTimer = null;
+        if (isCountingDown) cancelCountdown();
+        beginRecordingNow();
+        return;
+      }
+      if (remotePressTimer) {
+        clearTimeout(remotePressTimer);
+        remotePressTimer = null;
+        stopRecording();
+        return;
+      }
+      remotePressTimer = setTimeout(() => {
+        remotePressTimer = null;
+        if (!isRecording) return;
+        if (isRecordingPaused) resumeRecording();
+        else pauseRecording();
+      }, REMOTE_DOUBLE_PRESS_MS);
+    }
+
     function stopRecording() {
       isRecording = false;
+      isRecordingPaused = false;
+      clearTimeout(remotePressTimer);
+      remotePressTimer = null;
       tapPauseBadge.classList.add('hidden');
+      recPausedBadge.classList.add('hidden');
       releaseWakeLock();
       isScrollPaused = false;
       isSpeakingNow = false;
@@ -2811,6 +2890,7 @@
     });
 
     function toggleScrollPause() {
+      if (isRecordingPaused) return;
       if (!isRecording) {
         isRehearsing = !isRehearsing;
         isScrollPaused = false;
@@ -2843,7 +2923,14 @@
       }
     }
 
-    pauseScrollBtn.addEventListener('click', toggleScrollPause);
+    pauseScrollBtn.addEventListener('click', () => {
+      if (isRecording) {
+        if (isRecordingPaused) resumeRecording();
+        else pauseRecording();
+        return;
+      }
+      toggleScrollPause();
+    });
     prompterBox.addEventListener('pointerdown', (e) => {
       isDraggingPrompter = true;
       prompterDidDrag = false;
@@ -3638,15 +3725,15 @@
       const key = e.key;
       const now = performance.now();
 
-      // Shutter / Record keys from Bluetooth remotes
-      if (key === 'Enter' || key === ' ' || key === 'AudioVolumeUp' || key === 'AudioVolumeDown' || key === 'Camera' || key === 'MediaPlayPause') {
+      // Shutter keys from Bluetooth remotes. In the Android app, volume/camera/media keys from
+      // external devices are caught natively (MainActivity) and arrive as 'prompter-remote';
+      // here we ignore volume keys so the phone's own volume buttons never start a recording.
+      const isNativeApp = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+      const volumeKey = key === 'AudioVolumeUp' || key === 'AudioVolumeDown';
+      if (key === 'Enter' || key === ' ' || key === 'Camera' || key === 'MediaPlayPause' || (volumeKey && !isNativeApp)) {
         e.preventDefault();
-        if (now - lastRemoteActionAt < 400) return;
-        lastRemoteActionAt = now;
-        ensureAudioUnlocked();
-        if (isCountingDown) cancelCountdown();
-        else if (isRecording) stopRecording();
-        else startCountdown();
+        if (e.repeat) return;
+        handleRemotePress();
         return;
       }
 
@@ -3669,6 +3756,10 @@
           toggleScrollPause();
         }
       }
+    });
+
+    window.addEventListener('prompter-remote', () => {
+      if (remoteEnabled) handleRemotePress();
     });
 
     // Virtual Background Modal Events
